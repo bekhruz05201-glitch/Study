@@ -72,7 +72,7 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     }
@@ -89,13 +89,35 @@
       -webkit-text-fill-color: transparent;
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .date-badge {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: #c7d4eb;
       background: var(--surface-2);
       border: 1px solid rgba(255, 255, 255, 0.08);
       padding: 6px 12px;
       border-radius: 10px;
+    }
+
+    .music-toggle {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+    }
+
+    .music-toggle.off {
+      background: var(--surface-2);
+      color: var(--muted);
+      border-color: rgba(255, 255, 255, 0.08);
     }
 
     .card {
@@ -115,13 +137,26 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 28px rgba(59, 130, 246, 0.08);
     }
 
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .section-label {
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.16em;
       color: #8ab4f8;
-      margin-bottom: 12px;
       font-weight: 700;
+    }
+
+    .section-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     .summary-top {
@@ -270,7 +305,6 @@
       gap: 10px;
     }
 
-    /* Animatsiyali tugmalar */
     button {
       position: relative;
       overflow: hidden;
@@ -345,6 +379,27 @@
       display: grid;
       grid-template-columns: 1fr 115px 120px;
       gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .quick-add-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quick-pill {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .quick-pill:hover {
+      border-color: rgba(96, 165, 250, 0.5);
+      color: #fff;
     }
 
     .subjects-grid {
@@ -462,6 +517,15 @@
       font-weight: 600;
     }
 
+    .copy-btn {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 9px;
+      background: var(--surface-2);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, 0.28);
+    }
+
     @media (max-width: 540px) {
       .row-inputs, .manual-row {
         grid-template-columns: 1fr;
@@ -482,12 +546,18 @@
   <div class="container">
     <header>
       <div class="logo">BEHRUZ <span>STUDY ARENA</span></div>
-      <div class="date-badge" id="todayDateLabel"></div>
+      <div class="header-right">
+        <button type="button" class="music-toggle" id="musicToggleBtn">🎵 Fokus Musiqa: Yoniq</button>
+        <div class="date-badge" id="todayDateLabel"></div>
+      </div>
     </header>
 
     <!-- BUGUNGI MAQSAD -->
     <section class="card">
-      <div class="section-label">Bugungi progress</div>
+      <div class="section-head">
+        <span class="section-label">Bugungi progress</span>
+        <span class="section-sub" id="weeklySummaryText">7 kunlik: 0 daq</span>
+      </div>
       <div class="summary-top">
         <div class="big-time" id="todayTotalText">0 soat 0 daq</div>
         <div class="goal-control">
@@ -507,7 +577,10 @@
 
     <!-- JONLI TAYMER -->
     <section class="card">
-      <div class="section-label">Jonli dars taymeri</div>
+      <div class="section-head">
+        <span class="section-label">Jonli dars taymeri</span>
+        <span class="section-sub" id="musicStatusText">Taymer yonganda sokin fon yangraydi</span>
+      </div>
       <div class="timer-display" id="timerDisplay">00:00:00</div>
 
       <div class="row-inputs">
@@ -536,6 +609,12 @@
         <input type="number" id="manualMinutes" placeholder="Daqiqa" min="1" max="600" />
         <button type="button" class="btn-primary" id="addManualBtn">+ Qo‘shish</button>
       </div>
+      <div class="quick-add-row">
+        <button type="button" class="quick-pill" data-mins="15">+15 daq</button>
+        <button type="button" class="quick-pill" data-mins="30">+30 daq</button>
+        <button type="button" class="quick-pill" data-mins="45">+45 daq</button>
+        <button type="button" class="quick-pill" data-mins="60">+1 soat</button>
+      </div>
     </section>
 
     <!-- FANLAR KESIMI -->
@@ -552,19 +631,129 @@
 
     <!-- BUGUNGI SEANSLAR -->
     <section class="card">
-      <div class="section-label">Bugungi seanslar</div>
+      <div class="section-head">
+        <span class="section-label">Bugungi seanslar</span>
+        <button type="button" class="copy-btn" id="copyReportBtn">📋 Hisobotni nusxalash</button>
+      </div>
       <div class="log-list" id="todayLogs"></div>
     </section>
   </div>
 
   <script>
-    // 1. Jonli neyro-zarralar va yorug'lik to'lqinlari foni
+    // 1. Sokin fokus musiqasi (Web Audio API — yumshoq past akkordlar, chalg'itmaydi)
+    const MUSIC_PREF_KEY = "behruz_study_music_enabled";
+    let musicEnabled = localStorage.getItem(MUSIC_PREF_KEY) !== "false";
+    let audioCtx = null;
+    let masterGain = null;
+    let chordTimer = null;
+    let chordStep = 0;
+
+    // F major7 -> D minor9 -> Bb major7 -> C6 (juda sokin, iliq va meditatsion akkordlar)
+    const chords = [
+      [174.61, 261.63, 329.63, 392.00],
+      [146.83, 220.00, 261.63, 329.63],
+      [116.54, 174.61, 220.00, 293.66],
+      [130.81, 196.00, 220.00, 329.63]
+    ];
+
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    const musicStatusText = document.getElementById("musicStatusText");
+
+    function updateMusicButtonUI() {
+      if (musicEnabled) {
+        musicToggleBtn.textContent = "🎵 Fokus Musiqa: Yoniq";
+        musicToggleBtn.classList.remove("off");
+        musicStatusText.textContent = "Taymer yonganda sokin fon yangraydi";
+      } else {
+        musicToggleBtn.textContent = "🔇 Fokus Musiqa: O‘chiq";
+        musicToggleBtn.classList.add("off");
+        musicStatusText.textContent = "Musiqa o‘chirilgan";
+      }
+    }
+    updateMusicButtonUI();
+
+    function playSoftChord(freqs) {
+      if (!audioCtx || !masterGain) return;
+      const now = audioCtx.currentTime;
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const voiceGain = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+
+        osc.type = idx === 0 ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(f, now);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(520, now);
+
+        voiceGain.gain.setValueAtTime(0.0001, now);
+        voiceGain.gain.linearRampToValueAtTime(idx === 0 ? 0.045 : 0.022, now + 1.4);
+        voiceGain.gain.exponentialRampToValueAtTime(0.0001, now + 5.8);
+
+        osc.connect(filter);
+        filter.connect(voiceGain);
+        voiceGain.connect(masterGain);
+
+        osc.start(now);
+        osc.stop(now + 6.0);
+      });
+    }
+
+    function startFocusMusic() {
+      if (!musicEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.7, audioCtx.currentTime);
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        clearInterval(chordTimer);
+        playSoftChord(chords[chordStep % chords.length]);
+        chordStep++;
+        chordTimer = setInterval(() => {
+          playSoftChord(chords[chordStep % chords.length]);
+          chordStep++;
+        }, 5500);
+        musicStatusText.textContent = "🎵 Sokin fokus ohangi yangramoqda...";
+      } catch (e) {}
+    }
+
+    function stopFocusMusic() {
+      clearInterval(chordTimer);
+      chordTimer = null;
+      if (audioCtx && masterGain) {
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+      }
+      if (musicEnabled) {
+        musicStatusText.textContent = "Taymer yonganda sokin fon yangraydi";
+      }
+    }
+
+    musicToggleBtn.addEventListener("click", () => {
+      musicEnabled = !musicEnabled;
+      localStorage.setItem(MUSIC_PREF_KEY, String(musicEnabled));
+      updateMusicButtonUI();
+      if (musicEnabled && timerState.running) {
+        startFocusMusic();
+      } else if (!musicEnabled) {
+        stopFocusMusic();
+      }
+    });
+
+    // 2. Jonli neyro-zarralar va yorug'lik to'lqinlari foni
     const bgCanvas = document.getElementById("bgCanvas");
     const bgCtx = bgCanvas.getContext("2d");
     let bw = bgCanvas.width = window.innerWidth;
     let bh = bgCanvas.height = window.innerHeight;
 
-    // 2. Tugma bosilganda uchqun effekti
     const fxCanvas = document.getElementById("fxCanvas");
     const fxCtx = fxCanvas.getContext("2d");
     let fw = fxCanvas.width = window.innerWidth;
@@ -621,7 +810,6 @@
       waveT += 0.012;
       bgCtx.clearRect(0, 0, bw, bh);
 
-      // Sekin harakatlanuvchi yorug'lik bulutlari
       const g1x = bw * (0.25 + Math.sin(waveT) * 0.12);
       const g1y = bh * (0.25 + Math.cos(waveT * 0.8) * 0.1);
       const grad1 = bgCtx.createRadialGradient(g1x, g1y, 10, g1x, g1y, 340);
@@ -638,7 +826,6 @@
       bgCtx.fillStyle = grad2;
       bgCtx.fillRect(0, 0, bw, bh);
 
-      // Zarralar va ulanish chiziqlari
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         n.x += n.vx;
@@ -674,7 +861,6 @@
         }
       }
 
-      // Uchqunlar
       fxCtx.clearRect(0, 0, fw, fh);
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
@@ -695,7 +881,7 @@
     }
     renderBackgroundAndFx();
 
-    // Dars hisoblagich logikasi
+    // 3. Dars hisoblagich logikasi
     const STORAGE_KEY = "behruz_study_logs_v1";
     const GOAL_KEY = "behruz_study_goal_mins";
     const TIMER_STATE_KEY = "behruz_study_timer_state";
@@ -789,9 +975,11 @@
         timerState.accumulatedSec = getCurrentElapsedSec();
         timerState.running = false;
         timerState.startedAt = null;
+        stopFocusMusic();
       } else {
         timerState.running = true;
         timerState.startedAt = Date.now();
+        startFocusMusic();
       }
       persistTimer();
       updateTimerScreen();
@@ -799,6 +987,7 @@
 
     document.getElementById("resetTimerBtn").addEventListener("click", () => {
       timerState = { running: false, accumulatedSec: 0, startedAt: null };
+      stopFocusMusic();
       persistTimer();
       updateTimerScreen();
     });
@@ -816,6 +1005,7 @@
       burstAt(fw / 2, fh / 2, "16, 185, 129", 36);
       document.getElementById("customSubjectTimer").value = "";
       timerState = { running: false, accumulatedSec: 0, startedAt: null };
+      stopFocusMusic();
       persistTimer();
       updateTimerScreen();
     });
@@ -831,6 +1021,28 @@
       burstAt(fw / 2, fh / 2, "56, 189, 248", 28);
       document.getElementById("manualSubject").value = "";
       document.getElementById("manualMinutes").value = "";
+    });
+
+    document.querySelectorAll(".quick-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mins = Number(btn.dataset.mins);
+        const subj = document.getElementById("manualSubject").value.trim() ||
+                     document.getElementById("customSubjectTimer").value.trim() ||
+                     document.getElementById("timerSubject").value;
+        addEntry(subj, mins * 60);
+        burstAt(fw / 2, fh / 2, "56, 189, 248", 22);
+      });
+    });
+
+    document.getElementById("copyReportBtn").addEventListener("click", () => {
+      const logs = loadLogs().filter(l => l.date === getTodayKey(0));
+      const totalSec = logs.reduce((s, x) => s + x.seconds, 0);
+      const text = `📚 Bugungi dars hisoboti (${getTodayKey(0)}): ${formatDuration(totalSec)} — ${logs.length} ta seans.`;
+      navigator.clipboard?.writeText(text);
+      const btn = document.getElementById("copyReportBtn");
+      const prev = btn.textContent;
+      btn.textContent = "✓ Nusxalandi";
+      setTimeout(() => { btn.textContent = prev; }, 1600);
     });
 
     function addEntry(subject, seconds) {
@@ -910,6 +1122,7 @@
       const dayNames = ["Yak", "Dush", "Sesh", "Chor", "Pay", "Jum", "Shan"];
       const daysData = [];
       let maxMins = 60;
+      let weekTotalMins = 0;
 
       for (let i = -6; i <= 0; i++) {
         const key = getTodayKey(i);
@@ -918,6 +1131,7 @@
         const mins = Math.round(
           logs.filter(l => l.date === key).reduce((s, x) => s + x.seconds, 0) / 60
         );
+        weekTotalMins += mins;
         if (mins > maxMins) maxMins = mins;
         daysData.push({
           label: dayNames[d.getDay()],
@@ -925,6 +1139,9 @@
           isToday: i === 0
         });
       }
+
+      document.getElementById("weeklySummaryText").textContent =
+        `7 kunlik: ${formatDuration(weekTotalMins * 60)}`;
 
       weekBox.innerHTML = daysData.map(d => {
         const hPct = Math.max(7, Math.round((d.mins / maxMins) * 92));
